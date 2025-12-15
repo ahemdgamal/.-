@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع أحمد جمال</title>
+    <style>
+        /* أنماط صفحة تسجيل الدخول */
+        .login-page, .create-account-page {
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 250%;
+            background-image: url(darked.gif);
+        }
+        
+        .login-page form, .create-account-page form {
+            width: 80%;
+            height: 500px;
+            text-align: center;
+            margin: 200px auto;
+            border-radius: 30px;
+            padding-top: 150px;
+            background-image: url(darked.gif);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .login-page h1, .create-account-page h1 {
+            color: wheat;
+            text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+            margin-bottom: 50px;
+            margin-top: -50px;
+        }
+        
+        .create-account-page h1 {
+            text-shadow: 10px 10px 10px green, -10px -10px 10px red;
+        }
+        
+        .login-page label, .create-account-page label {
+            color: white;
+            text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+        }
+        
+        .create-account-page label {
+            text-shadow: 10px 10px 10px green, -10px -10px 10px red;
+        }
+        
+        .blok {
+            width: 500px;
+            height: 50px;
+            margin-bottom: 80px;
+            border: 2px wheat solid;
+            border-radius: 10px;
+            background-image: url(darked.gif);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            box-shadow: -10px -10px 30px 2px blue, -10px -10px 30px 5px red inset;
+            transition: background-color 0.3s, box-shadow 0.3s, border 0.3s;
+        }
+        
+        .create-account-page .blok {
+            box-shadow: -10px -10px 30px 2px green, -10px -10px 30px 5px red inset;
+        }
+        
+        .blok:not(:placeholder-shown) {
+            background-image: none;
+            background-color: white;
+            color: black;
+            border: 2px solid #4a90e2;
+            box-shadow: 0 0 12px rgba(74, 144, 226, 0.6);
+        }
+        
+        .blok:focus {
+            background-image: none;
+            background-color: white;
+            color: black;
+        }
+        
+        .login-button, .create-button {
+            background: crimson;
+            border-color: wheat;
+            padding: 10px;
+            margin-top: -50px;
+            width: 50%;
+            border-radius: 20px;
+            box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red;
+            cursor: pointer;
+        }
+        
+        .create-button {
+            box-shadow: -10px -10px 30px 5px green, -10px -10px 30px 20px red;
+        }
+        
+        .login-button:hover, .create-button:hover {
+            background: green;
+        }
+        
+        .create-link {
+            color: green;
+        }
+        
+        .h3 {
+            color: white;
+            display: inline-block;
+        }
+        
+        .loo {
+            color: green;
+        }
+        
+        /* أنماط الصفحة الرئيسية */
+        .main-page {
+            background-image: url(B.png);
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        
+        .first {
+            color: wheat;
+            min-width: 100%;
+            height: auto;
+            padding: 10px 100px 10px 300px;
+            margin: 0 auto;
+            font-size: 100px;
+            text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+            animation-name: h1;
+            animation-iteration-count: 1;
+            animation-duration: 5s;
+            animation-fill-mode: both;
+            animation-timing-function: ease-in-out;
+        }
+        
+        @keyframes h1 {
+            0% {
+                height: 0px;
+                scale: 0.2;
+            }
+            25% {
+                height: 25px;
+                scale: 0.4;
+            }
+            50% {
+                height: 50px;
+                scale: 0.6;
+            }
+            75% {
+                height: 75px;
+                scale: 0.8;
+            }
+            100% {
+                height: auto;
+                scale: 1;
+            }
+        }
+        
+        .box {
+            background-image: url(skn.png);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            min-width: 100%;
+            margin: 0px 100px 10px 7px;
+            padding: 200px;
+            height: 300px;
+            border-radius: 100px 7px;
+            box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red inset;
+            white-space: pre-line;
+        }
+        
+        div i {
+            color: wheat;
+            font-size: 50px;
+            font-family: fantasy;
+        }
+        
+        .live {
+            font-size: 100px;
+            min-width: 100px;
+            min-height: 100px;
+            animation-name: x;
+            animation-duration: 10s;
+            animation-iteration-count: infinite;
+        }
+        
+        @keyframes x {
+            0% {
+                translate: 0 0;
+                rotate: 0;
+            }
+            25% {
+                translate: 0 100;
+                rotate: 90deg;
+            }
+            50% {
+                translate: 400px 1000px;
+                rotate: 180deg;
+            }
+            75% {
+                translate: 500px -1050px;
+                rotate: 270deg;
+            }
+            100% {
+                translate: 0 0;
+                rotate: 360deg;
+            }
+        }
+        
+        .social-icon {
+            width: 1150px;
+            height: 150px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            background-image: url(p2.gif);
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            border-top: 1px solid #dee2e6;
+            border-radius: 50px 50px;
+            box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red inset;
+            white-space: pre-line;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-icon img.card2 {
+            width: 40px;
+            height: 40px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .social-icon img.card2:hover {
+            transform: translateY(-5px);
+            opacity: 0.8;
+        }
+        
+        .f {
+            color: wheat;
+        }
+        
+        #blur {
+            animation-name: blur;
+            animation-iteration-count: 1;
+            animation-duration: 2s;
+            animation-timing-function: ease-in-out;
+        }
+        
+        @keyframes blur {
+            0% {
+                filter: blur(75px);
+            }
+            50% {
+                filter: blur(40px);
+            }
+            100% {
+                filter: blur(0px);
+            }
+        }
+        
+        #tips {
+            font-size: 25px;
+            color: wheat;
+            margin: -220px 200px 200px -150px;
+            font-family: fantasy;
+        }
+        
+        .cube {
+            margin: -100px 200px 200px 300px;
+            position: relative;
+            width: 600px;
+            height: 600px;
+            transform-style: preserve-3d;
+            animation: rotateCube 6s linear infinite;
+        }
+        
+        .cube div {
+            position: absolute;
+            background: linear-gradient(135deg, #1d1818, #4a0307);
+            border: 2px solid #141111;
+            box-shadow: 0 0 25px #ff0000, 0 0 40px #f31606, 0 0 60px #ff4f1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+        }
+        
+        .cube img {
+            width: 400px;
+            height: 400px;
+        }
+        
+        .front {
+            transform: translateZ(125px);
+        }
+        
+        .back {
+            transform: rotateY(180deg) translateZ(300px);
+        }
+        
+        .right {
+            transform: rotateY(90deg) translateZ(300px);
+        }
+        
+        .left {
+            transform: rotateY(-90deg) translateZ(300px);
+        }
+        
+        .top {
+            transform: rotateX(90deg) translateZ(300px);
+        }
+        
+        .bottom {
+            transform: rotateX(-90deg) translateZ(300px);
+        }
+        
+        @keyframes rotateCube {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg);
+            }
+            50% {
+                transform: rotateX(180deg) rotateY(180deg);
+            }
+            100% {
+                transform: rotateX(360deg) rotateY(360deg);
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .cube {
+                width: 100px;
+                height: 100px;
+            }
+            .cube div {
+                width: 100px;
+                height: 100px;
+                font-size: 16px;
+            }
+        }
+        
+        .x-links-container {
+            margin: 100px 50px 50px 400px;
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .x-link {
+            display: block;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+        }
+        
+        .x-link img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+        
+        .x-link:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .x-link:active {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .x-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 transparent;
+            transition: box-shadow 0.5s ease-out;
+        }
+        
+        .x-link:hover::after {
+            box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8);
+        }
+        
+        .faq-container {
+            width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .faq {
+            width: 1070px;
+            background-image: url(p2.gif);
+            background-size: cover;
+            padding: 20px;
+            box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red inset;
+            border-radius: 50px 50px;
+        }
+        
+        .faq-title {
+            color: wheat;
+            text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e2e2;
+            padding: 15px 0;
+            cursor: pointer;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            color: wheat;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 30px;
+            font-weight: 600;
+        }
+        
+        .arrow {
+            transition: transform .3s;
+            font-size: 50px;
+            color: blue;
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            color: wheat;
+            font-size: 25px;
+            line-height: 1.8;
+            padding-right: 5px;
+            transition: max-height .35s ease;
+        }
+        
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+        }
+        
+        .faq-item.open .arrow {
+            transform: rotate(-90deg);
+            color: #2f855a;
+        }
+        
+        .M {
+            width: 800px;
+        }
+        
+        .post {
+            width: 500px;
+        }
+        
+        .emoje {
+            width: 150px;
+            margin: 10px 0 0 1000px;
+            box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red;
+        }
+        
+        .blog {
+            width: 100%;
+            margin: 0 100px 0 10px;
+            height: 100px;
+            color: whitesmoke;
+            text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+        }
+        
+        .go {
+            font-size: 100px;
+            min-width: 100px;
+            min-height: 100px;
+            animation-name: z;
+            animation-duration: 10s;
+            animation-iteration-count: infinite;
+        }
+        
+        @keyframes z {
+            0% {
+                translate: 0 0;
+                rotate: 0;
+            }
+            25% {
+                translate: 500px -1050px;
+                rotate: 90deg;
+            }
+            50% {
+                translate: 400px 1000px;
+                rotate: 180deg;
+            }
+            75% {
+                translate: 0 100;
+                rotate: 270deg;
+            }
+            100% {
+                translate: 0 0;
+                rotate: 360deg;
+            }
+        }
+        
+        .main-button {
+            background-image: url(darked.gif);
+            padding: 10px;
+            margin-top: -5px;
+            width: 20%;
+            border-radius: 10px;
+            box-shadow: -10px -10px 30px 5px red, -10px -10px 30px 20px red;
+            cursor: pointer;
+            font-size: 25px;
+            color: red;
+        }
+        
+        /* إخفاء الصفحات غير النشطة */
+        .page {
+            display: none;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        /* تنسيقات عامة */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        a {
+            text-decoration: none;
+        }
+        
+        pre {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="page login-page active-page">
+        <form id="login-form">
+            <h1>تسجيل الدخول إلى 🅰️</h1>
+            <label>اسم المستخدم</label>
+            <input type="text" placeholder="اسم المستخدم" class="blok" id="login-username"><br>
+            <label>البريد الإلكتروني</label>
+            <input type="email" placeholder="بريدك الإلكتروني" class="blok" id="login-email"><br>
+            <label>كلمة المرور</label>
+            <input type="password" placeholder="كلمة المرور" class="blok" id="login-password"><br>
+            <button type="button" class="login-button" onclick="login()">تسجيل الدخول</button>
+            <br>
+            <h3 class="h3">ليس لدي حساب</h3>
+            <a href="#" onclick="showPage('create-account-page')"><h2 class="create-link">إنشاء حساب جديد</h2></a>
+        </form>
+    </div>
+
+    <!-- صفحة إنشاء حساب جديد -->
+    <div id="create-account-page" class="page create-account-page">
+        <form id="create-account-form">
+            <h1>إنشاء حساب 🅰️</h1>
+            <label>اسم المستخدم</label>
+            <input type="text" placeholder="اسم المستخدم" class="blok" id="create-username"><br>
+            <label>البريد الإلكتروني</label>
+            <input type="email" placeholder="بريدك الإلكتروني" class="blok" id="create-email"><br>
+            <label>كلمة المرور</label>
+            <input type="password" placeholder="كلمة المرور" class="blok" id="create-password"><br>
+            <button type="button" class="create-button" onclick="createAccount()">إنشاء الحساب</button>
+            <br><br>
+            <a href="#" class="loo" onclick="showPage('login-page')"><h3>لدي حساب بالفعل في 🅰️</h3></a>
+        </form>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="main-page" class="page main-page">
+        <a href="#" onclick="logout()">
+            <button type="button" class="main-button">تسجيل الخروج</button>
+        </a>
+        
+        <h1 class="first"> 🅰️ أحمد جمال </h1>
+        <div id="blur">
+            <div class="box"></div>
+            
+            <div class="live">
+                <pre>      🔎  </pre>
+            </div>
+            
+            <div class="cube">
+                <div class="front"><img src="jkl.png" alt=""></div>
+                <div class="Back"><img src="jkl.png" alt=""></div>
+                <div class="right"><img src="jkl.png" alt=""></div>
+                <div class="left"><img src="jkl.png" alt=""></div>
+                <div class="top"><img src="jkl.png" alt=""></div>
+                <div class="bottom"><img src="jkl.png" alt=""></div>
+            </div>
+            
+            <div>
+                <a href="https://www.facebook.com/share/1GCSMqJJpm/" target="_blank">
+                    <img src="s.png" alt="أحمد جمال" class="post">
+                </a>
+                <h1 class="blog">مرحبًا بكم في موقعي، يمكنك الآن التواصل مع المطور أحمد جمال بالضغط على اسم حسابي في الأعلى. أتمنى أن يعجبكم الموقع.</h1>
+                <img src="emoje.png" alt="♥😘👍🏻" class="emoje">
+                <a href="https://www.facebook.com/share/1GCSMqJJpm/" target="_blank">
+                    <img src="s.png" alt="أحمد جمال" class="post">
+                </a>
+                <h1 class="blog">نأمل أن نتمكن من إنشاء المزيد من مشاريع HTML و CSS المثيرة في المستقبل، وإضافة JavaScript إلى ذلك. يرجى دعم الموقع من خلال الإعجاب بالاسم أعلاه.</h1>
+                <img src="emoje.png" alt="♥😘👍🏻" class="emoje">
+            </div>
+            
+            <div class="go">
+                <pre>      🔎  </pre>
+            </div>
+            
+            <div class="faq-container">
+                <h1 class="faq-title">الأسئلة الشائعة</h1>
+                <div class="faq">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>من هو أحمد جمال؟</span>
+                            <span class="arrow">▾</span>
+                        </div>
+                        <div class="faq-answer">أحمد جمال طالب جامعي في جامعة بني سويف الوطنية، كلية الحاسبات والذكاء الاصطناعي.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>كيف يمكنني الاستفادة من الموقع؟</span>
+                            <span class="arrow">▾</span>
+                        </div>
+                        <div class="faq-answer">يرجى التواصل مع المطور عبر الروابط أدناه أو الاسم أعلاه. موقع أحمد جمال يضمن لك جميع حقوقك عند اتخاذ أي إجراء.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>كيف يضمن الموقع حقوقي؟</span>
+                            <span class="arrow">▾</span>
+                        </div>
+                        <div class="faq-answer">موقع أحمد جمال يضمن لك جميع حقوقك عند اتخاذ أي إجراء. يرجى التواصل مع المطور عبر الروابط أدناه.</div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>ماذا لو لم أكن راضيًا؟</span>
+                            <span class="arrow">▾</span>
+                        </div>
+                        <div class="faq-answer">يرجى التواصل مع المطور عبر الروابط أدناه.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="x-links-container">
+                <a href="https://wa.me/201554547362" target="_blank" class="x-link whatsapp">
+                    <img src="01.png" alt="واتساب">
+                </a>
+                <a href="https://www.facebook.com/share/1GCSMqJJpm/" target="_blank" class="x-link facebook">
+                    <img src="05.png" alt="فيسبوك">
+                </a>
+                <a href="https://www.instagram.com/a7emd.gamal?igsh=MTMxdmlsZm1odHVvcg==" target="_blank" class="x-link instagram">
+                    <img src="04.png" alt="انستجرام">
+                </a>
+            </div>
+            
+            <div class="social-icon">
+                <img src="05.png" alt="Facebook" class="card2">
+                <img src="04.png" alt="instagram" class="card2">
+                <img src="03.png" alt="github" class="card2">
+                <img src="02.png" alt="linked-in" class="card2">
+                <img src="01.png" alt="Whatsapp" class="card2">
+                <footer class="f">
+                    <div class="contact-info">
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <span class="icon">📱</span>
+                                <span>01554547362</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="icon">✉️</span>
+                                <span>ahemdgamal95@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // وظائف التنقل بين الصفحات
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active-page');
+            
+            return false;
+        }
+        
+        function login() {
+            // هنا يمكنك إضافة التحقق من بيانات تسجيل الدخول
+            // للتبسيط، سننتقل مباشرة إلى الصفحة الرئيسية
+            showPage('main-page');
+            return false;
+        }
+        
+        function createAccount() {
+            // هنا يمكنك إضافة منطق إنشاء الحساب
+            // للتبسيط، سننتقل إلى صفحة تسجيل الدخول
+            showPage('login-page');
+            return false;
+        }
+        
+        function logout() {
+            showPage('login-page');
+            return false;
+        }
+        
+        // تهيئة الأسئلة الشائعة
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll(".faq-item");
+            
+            items.forEach(item => {
+                const question = item.querySelector(".faq-question");
+                
+                question.addEventListener("click", () => {
+                    items.forEach(i => {
+                        if (i !== item) {
+                            i.classList.remove("open");
+                        }
+                    });
+                    item.classList.toggle("open");
+                });
+            });
+            
+            // البدء بصفحة تسجيل الدخول
+            showPage('login-page');
+        });
+    </script>
+</body>
+  </html>
