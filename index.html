@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Gamal Web Page</title>
+  <style>
+    /* ---------------------------------------------------------------------- */
+    /* CSS Styles from all files (style.css, login-style.css, create-acount-style.css) */
+    /* ---------------------------------------------------------------------- */
+
+    /* Global Body/Background Styles (Combined and Optimized for Full Screen) */
+    body {
+      /* Applying the background from login/create-account as it's the start page */
+      background-image: url(darked.gif);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed; /* Fixed background */
+      background-size: cover; /* Ensures full screen coverage without stretching */
+      /* Base for login/create forms */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh; /* Ensures the body covers the entire viewport height */
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Index Page Specific Styles */
+    .index-content {
+      /* Initial setup for the index page container */
+      width: 100%;
+      max-width: 1200px; /* Optional max width for better layout control */
+      padding: 0 15px;
+      box-sizing: border-box;
+      margin: 0 auto;
+      
+      /* Styles from 'style.css' */
+      background-image: none; /* Reset background for the content container */
+      display: none; /* Hidden by default, shown by JS when navigating */
+    }
+
+    .first{
+      color: wheat;
+      min-width:100%;
+      height: outo;
+      padding: 10px 100px 10px 300px;
+      margin: 0 outo; 
+      font-size: 100px;
+      text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+      animation-name: h1;
+      animation-iteration-count: 1;
+      animation-duration: 5s;
+      animation-fill-mode: both;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes h1{
+      0%{ height:0px; scale: 0.2; }
+      25%{ height: 25px; scale: 0.4; }
+      50%{ height:50px; scale: 0.6; }
+      75%{ height: 75px; scale: 0.8; }
+      100%{ height: auto; scale: 1; }
+    }
+    .box{
+      background-image: url(skn.png);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      min-width:100%;
+      margin:0px 100px 10px 7px;
+      padding: 200px;
+      height: 300px;
+      border-radius: 100px 7px;
+      box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red inset;
+      white-space: pre-line;
+    }
+    div i {
+      color: wheat;
+      font-size: 50px ;
+      font-family: fantasy;
+    }
+    .live{
+      font-size:100px;
+      min-width: 100px;
+      min-height: 100px;
+      animation-name: x;
+      animation-duration: 10s;
+      animation-iteration-count: infinite;
+    }
+    @keyframes x{
+      0%{ translate: 0 0; rotate: 0; }
+      25%{ translate: 0 100; rotate: 90deg; }
+      50%{ translate: 400px 1000px; rotate: 180deg; }
+      75%{ translate: 500px -1050px; rotate: 270deg; }
+      100%{ translate: 0 0; rotate: 360deg; }
+    }
+    .social-icon {
+      width: 1150px;
+      height: 150px;
+      padding: 15px;
+      background-color: #f8f9fa;
+      background-image: url(p2.gif);
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      border-top: 1px solid #dee2e6;
+      border-radius: 50px 50px;
+      box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red inset;
+      white-space: pre-line;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .social-icon img.card2 {
+        width: 40px;
+        height: 40px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .social-icon img.card2:hover {
+        transform: translateY(-5px);
+        opacity: 0.8;
+    }
+    .f{ color: wheat; }
+    #blur{
+      animation-name:blur;
+      animation-iteration-count:1;
+      animation-duration: 2s;
+      animation-timing-function: ease-in-out;
+    }
+    @keyframes blur{
+      0%{ filter:blur(75px); }
+      50%{ filter: blur(40px); }
+      100%{ filter: blur(0px); }
+    }
+    #tips{
+      font-size: 25px;
+      color: wheat;
+      margin : -220px 200px 200px -150px;
+      font-family: fantasy;
+    }
+
+    .cube {
+       margin: -100px 200px 200px 300px;
+        position: relative;
+        width: 600px;
+        height: 600px;
+        transform-style: preserve-3d;
+        animation: rotateCube 6s linear infinite;
+    }
+
+    .cube div {
+        position: absolute;
+        width: 600px; /* Adjusted to be explicit */
+        height: 600px; /* Adjusted to be explicit */
+        background: linear-gradient(135deg, #1d1818, #4a0307);
+        border: 2px solid #141111;
+        box-shadow: 0 0 25px #ff0000, 0 0 40px #f31606, 0 0 60px #ff4f1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 10px;
+        opacity: 0.9; /* Added for better visual effect */
+    }
+
+    .cube img {
+        width: 400px;
+        height: 400px;
+        display: block; /* Ensure no extra space */
+    }
+    /* Note: Dimensions in translateZ are adjusted to match the 600px cube size based on common 3D cube setups */
+    .front { transform: translateZ(300px); } /* 300px = half of 600px width/height */
+    .back { transform: rotateY(180deg) translateZ(300px); }
+    .right { transform: rotateY(90deg) translateZ(300px); }
+    .left { transform: rotateY(-90deg) translateZ(300px); }
+    .top { transform: rotateX(90deg) translateZ(300px); }
+    .bottom { transform: rotateX(-90deg) translateZ(300px); }
+
+    @keyframes rotateCube {
+        0%   { transform: rotateX(0deg) rotateY(0deg); }
+        50%  { transform: rotateX(180deg) rotateY(180deg); }
+        100% { transform: rotateX(360deg) rotateY(360deg); }
+    }
+
+    @media (max-width: 500px) {
+        .cube {
+            width: 100px;
+            height: 100px;
+            margin: -50px auto 100px auto; /* Centered for small screens */
+        }
+        .cube div {
+            width: 100px;
+            height: 100px;
+            font-size: 16px;
+        }
+        .cube img {
+            width: 80px;
+            height: 80px;
+        }
+        .front { transform: translateZ(50px); } 
+        .back { transform: rotateY(180deg) translateZ(50px); }
+        .right { transform: rotateY(90deg) translateZ(50px); }
+        .left { transform: rotateY(-90deg) translateZ(50px); }
+        .top { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+    }
+
+    .x-links-container{
+      margin: 100px 50px 50px 400px;
+      display: flex;
+      gap: 30px;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .x-link {
+        display: block;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        overflow: hidden;
+        position: relative;
+        transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+    }
+    .x-link img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+    }
+    .x-link:hover {
+        transform: translateY(-10px) scale(1.1);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    }
+    .x-link:active {
+        transform: translateY(-5px) scale(1.05);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+    .x-link::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        box-shadow: 0 0 0 0 transparent; 
+        transition: box-shadow 0.5s ease-out;
+    }
+    .x-link:hover::after {
+        box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.8);
+    }
+    .faq-container {
+      width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .faq {
+      width:1070px;
+      background-image: url(p2.gif);
+      background-size: cover;
+      padding: 20px;
+      box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red inset;
+      border-radius: 50px 50px;
+    }
+    .faq-title{
+      color: wheat;
+      text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e2e2;
+      padding: 15px 0;
+      cursor: pointer;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      color: wheat;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 30px;
+      font-weight: 600;
+    }
+
+    .arrow {
+      transition: transform .3s;
+      font-size: 50px;
+      color: blue;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      color: wheat;
+      font-size: 25px;
+      line-height: 1.8;
+      padding-right: 5px;
+      transition: max-height .35s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-item.open .arrow {
+      transform: rotate(-90deg);
+      color: #2f855a;
+    }
+    .M{ width :800px; }
+    .post{ width: 500px; }
+    .emoje{
+      width:150px;
+      margin : 10px 0 0 1000px;
+      box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red ;
+    }
+    .blog{
+      width:100%;
+      margin: 0 100px 0 10px;
+      height: 100px;
+      color : whitesmoke;
+      text-shadow: 10px 10px 10px blue, -10px -10px 10px red;
+    }
+    .go{
+      font-size:100px;
+      min-width: 100px;
+      min-height: 100px;
+      animation-name: z;
+      animation-duration: 10s;
+      animation-iteration-count: infinite;
+    }
+    @keyframes z{
+      0%{ translate: 0 0; rotate: 0; }
+      25%{ translate:  500px -1050px; rotate: 90deg; }
+      50%{ translate: 400px 1000px; rotate: 180deg; }
+      75%{ translate: 0 100; rotate: 270deg; }
+      100%{ translate: 0 0; rotate: 360deg; }
+    }
+    .button{
+      background-image: url(darked.gif);
+      padding:10px;
+      margin-top:-5px;
+      width :20%;
+      border-radius: 10px;
+      box-shadow: -10px -10px 30px 5px red, -10px -10px 30px 20px red ;
+      cursor: pointer;
+      font-size: 25px;
+      color: red;
+    }
+    
+    /* Login/Create Account Shared Styles */
+    form{
+      width:80%;
+      max-width: 600px; /* Added max width for better form control */
+      height:500px;
+      position: relative; /* Changed from flex to relative for centering context */
+      text-align: center;
+      margin: 0 auto; /* Centered the form */
+      border-radius: 30px;
+      padding: 150px 20px 20px; /* Adjusted padding to accommodate h1 */
+      background-image: url(darked.gif);
+      background-repeat: no-repeat;
+      background-position: center ;
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+    }
+    form h1{
+      color : wheat;
+      margin-bottom: 50px;
+      margin-top: -50px;
+    }
+    form label{
+      color: white;
+    }
+    .blok{
+      width:90%;
+      max-width: 500px;
+      height: 50px;
+      margin-bottom: 30px; /* Reduced margin for spacing consistency */
+      border : 2px wheat solid;
+      border-radius: 10px;
+      background-image: url(darked.gif);
+      background-repeat: no-repeat;
+      background-position: center ;
+      background-size: cover;
+      transition: background-color 0.3s, box-shadow 0.3s, border 0.3s;
+      box-sizing: border-box; /* Include padding/border in element's total width/height */
+    }
+    .blok:not(:placeholder-shown){
+      background-image: none;
+      background-color: white;
+      color: black;
+      border: 2px solid #4a90e2;
+      box-shadow: 0 0 12px rgba(74,144,226,0.6);
+    }
+    .blok:focus{
+      background-image: none;
+      background-color: white;
+      color: black;
+    }
+    .button-form{ /* Renamed to avoid conflict with index page button */
+      background: crimson;
+      border-color: wheat;
+      padding:10px;
+      margin-top:0; /* Adjusted for better layout */
+      width :50%;
+      max-width: 300px;
+      border-radius: 20px;
+      cursor: pointer;
+      box-sizing: border-box;
+      font-size: 20px;
+    }
+    .button-form:hover{
+      background: green;
+    }
+    /* Login Specific Styles */
+    #login-page form h1 { text-shadow: 10px 10px 10px blue, -10px -10px 10px red; }
+    #login-page form label { text-shadow: 10px 10px 10px blue, -10px -10px 10px red; }
+    #login-page .blok { box-shadow: -10px -10px 30px 2px blue, -10px -10px 30px 5px red inset; }
+    #login-page .button-form { box-shadow: -10px -10px 30px 5px blue, -10px -10px 30px 20px red ; }
+    .create{ color: green; }
+    .h3{ color: white; }
+    /* Create Account Specific Styles */
+    #create-account-page form h1 { text-shadow: 10px 10px 10px green, -10px -10px 10px red; }
+    #create-account-page form label { text-shadow: 10px 10px 10px green, -10px -10px 10px red; }
+    #create-account-page .blok { box-shadow: -10px -10px 30px 2px green, -10px -10px 30px 5px red inset; }
+    #create-account-page .button-form { box-shadow: -10px -10px 30px 5px green, -10px -10px 30px 20px red ; }
+    .h4{ color : white; font-size: 50px; margin-left: 30px; }
+    .loo{ color : green; }
+
+    /* Fix for the pre tag alignment in login/create pages */
+    form pre {
+        white-space: pre-wrap; /* Allows the content to wrap */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 10px; /* Add some space */
+    }
+    form pre a {
+        margin-left: 5px; /* Space between "I don't have an account" and "create your account" */
+        text-decoration: none;
+    }
+
+    /* Contact Info Footer (Index Page) */
+    .contact-info {
+        color: wheat;
+        margin-top: 10px;
+    }
+    .contact-details {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 5px;
+    }
+    .contact-item .icon {
+        margin-right: 10px;
+        font-size: 20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="login-page">
+    <form onsubmit="return false;">
+      <h1> log in to 🅰️</h1>
+      <label> user name </label>
+      <input type="text" placeholder=" your name" class="blok"> <br>
+      <label> email </label>
+      <input type="email" placeholder=" your email" class="blok"> <br>
+      <label> password </label>
+      <input type=" password " placeholder=" your password" class="blok"> <br>
+      <a href="#" onclick="showPage('index-page')">
+        <button type="button" class="button-form">submit</button>
+      </a>
+      <br>
+      <pre>  <h3 class="h3"> I don't have an account </h3>   <a href="#" onclick="showPage('create-account-page')"><h2 class="create"> create your account </h2></a></pre>
+    </form>
+  </div>
+
+  <div id="create-account-page" style="display:none;">
+    <form onsubmit="return false;">
+      <h1> create account 🅰️</h1>
+      <label> user name </label>
+      <input type="text" placeholder=" your name" class="blok"> <br>
+      <label> email </label>
+      <input type="email" placeholder=" your email" class="blok"> <br>
+      <label> password </label>
+      <input type=" password " placeholder=" your password" class="blok"> <br>
+      <a href="#" onclick="showPage('index-page')">
+        <button type="button" class="button-form">submit</button>
+      </a>
+      <br>
+      <br>
+      <a href="#" onclick="showPage('login-page')" class="loo"><h3> I already have an account in 🅰️</h3> </a>
+    </form>
+  </div>
+
+
+  <div id="index-page" class="index-content">
+    <a href="#" onclick="showPage('login-page')">
+      <button type="button" class="button">log out</button>
+    </a>
+    
+    <h1 class="first"> 🅰️hemd gamal </h1>
+    <div id="blur">
+      <div class="box"></div> 
+      
+      <div class="live"> <pre>      🔎  </pre> </div>
+        
+      <div class="cube">
+        <div class="front"><img src="jkl.png" alt=""></div>
+        <div class="Back"><img src="jkl.png" alt=""></div>
+        <div class="right"><img src="jkl.png" alt=""></div>
+        <div class="left"><img src="jkl.png" alt=""></div>
+        <div class="top"><img src="jkl.png" alt=""></div>
+        <div class="bottom"><img src="jkl.png" alt=""></div>
+      </div>
+      
+      <div>
+        <a  href="https://www.facebook.com/share/1GCSMqJJpm/" target="_blank"> 
+          <img src="s.png" alt="Ahemd gamal" class="post">
+        </a>
+        <h1 class="blog"> Hello in my web now can you contact with Developer Ahemd gamal By clicking on my account name at the top
+          I hope you liked the website. 
+        </h1>
+        <img src="emoje.png" alt="♥😘👍🏻" class="emoje">
+        <a  href="https://www.facebook.com/share/1GCSMqJJpm/" target="_blank"> 
+          <img src="s.png" alt="Ahemd gamal" class="post">
+        </a>
+        <h1 class="blog"> We hope to be able to create many more impressive HTML and CSS projects in the future, and add JavaScript to that. Please support the site by liking the name above.
+        </h1>
+        <img src="emoje.png" alt="♥😘👍🏻" class="emoje">
+      </div>
+      
+      <div class="go"> <pre>      🔎  </pre> </div>
+      
+      <div class="faq-container">
+        <h1 class="faq-title">Frequently Asked Questions</h1>
+        <div class="faq">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>Who is Ahmed Gamal?</span>
+              <span class="arrow">▾</span>
+            </div>
+            <div class="faq-answer">Ahmed Gamal is a university student at Beni Suef National University, Faculty of Computers and Artificial Intelligence. <br></div>
+          </div>
+          
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How can I benefit from the website? </span>
+              <span class="arrow">▾</span>
+            </div>
+            <div class="faq-answer">
+              Please contact the developer via the links below or the name above. Ahemd gamal's website fully guarantees all your rights when taking any action. 
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>How does the website guarantee my rights?</span>
+              <span class="arrow">▾</span>
+            </div>
+            <div class="faq-answer">
+              Ahemd gamal's website fully guarantees all your rights when taking any action. Please contact the developer via the links below.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span>What if I am not satisfied?</span>
+              <span class="arrow">▾</span>
+            </div>
+            <div class="faq-answer">
+              Please contact the developer via the links below. 
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      
+      <div class="x-links-container">
+        <a href="https://wa.me/201554547362" target="_blank" class="x-link whatsapp">
+          <img src="01.png" alt="أيقونة واتساب">
+        </a>
+        
+        <a href="https://www.facebook.com/share/1GCSMqJJpm/" target="_blank" class="x-link facebook">
+          <img src="05.png" alt="أيقونة فيسبوك">
+        </a>
+
+        <a href="https://www.instagram.com/a7emd.gamal?igsh=MTMxdmlsZm1odHVvcg==" target="_blank" class="x-link instagram">
+          <img src="04.png" alt="أيقونة انستجرام">
+        </a>
+      </div>
+
+      <div class="social-icon">
+        <img src="05.png" alt="Facebook" class="card2">
+        <img src="04.png" alt="instagram" class="card2">
+        <img src="03.png" alt="github" class="card2">
+        <img src="02.png" alt="linked-in" class="card2">
+        <img src="01.png" alt="Whatsapp" class="card2">
+        <footer class="f">
+          <div class="contact-info">
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="icon">📱</span>
+                <span>01554547362</span>
+              </div>
+              <div class="contact-item">
+                <span class="icon">✉️</span>
+                <span>ahemdgamal95@gmail.com</span>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+      
+    </div> 
+  </div>
+
+  <script>
+    // Function to show the selected page and hide others
+    function showPage(pageId) {
+      document.getElementById('login-page').style.display = 'none';
+      document.getElementById('create-account-page').style.display = 'none';
+      document.getElementById('index-page').style.display = 'none';
+
+      // Check if the current page is login/create to adjust the body background
+      if (pageId === 'login-page' || pageId === 'create-account-page') {
+        document.body.style.backgroundImage = 'url(darked.gif)';
+        document.body.style.minHeight = '100vh';
+        document.body.style.display = 'flex';
+        document.body.style.alignItems = 'center';
+      } else {
+        // If index-page, reset body style for better content flow
+        document.body.style.backgroundImage = 'url(B.png)'; // Use the index page background
+        document.body.style.minHeight = 'auto';
+        document.body.style.display = 'block';
+        document.body.style.alignItems = 'initial';
+      }
+
+      const targetPage = document.getElementById(pageId);
+      if (targetPage) {
+        targetPage.style.display = (pageId === 'index-page') ? 'block' : 'flex';
+        window.scrollTo(0, 0); // Scroll to top on page change
+      }
+    }
+
+    // FAQ Toggle Script (from index.html)
+    const items = document.querySelectorAll(".faq-item");
+
+    items.forEach(item => {
+      const question = item.querySelector(".faq-question");
+
+      question.addEventListener("click", () => {
+        items.forEach(i => {
+          if (i !== item) {
+            i.classList.remove("open");
+          }
+        });
+        item.classList.toggle("open");
+      });
+    });
+
+    // Initial page load: show the login page
+    document.addEventListener('DOMContentLoaded', () => {
+      showPage('login-page');
+    });
+  </script>
+
+</body>
+</html>
